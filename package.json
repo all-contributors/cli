@@ -90,5 +90,8 @@
   "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

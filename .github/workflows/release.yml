@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Create Token
         id: create_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ vars.RELEASEBOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASEBOT_APP_PRIVATE_KEY }}
@@ -26,7 +26,7 @@ jobs:
           permission-pull-requests: write
       - name: Release Please
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@v5.0.0
         with:
           config-file: .github/release-please/release-please-config.json
           manifest-file: .github/release-please/release-please-manifest.json

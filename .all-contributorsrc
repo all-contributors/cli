@@ -691,7 +691,8 @@
       "contributions": [
         "doc",
         "maintenance",
-        "security"
+        "security",
+        "code"
       ]
     },
     {

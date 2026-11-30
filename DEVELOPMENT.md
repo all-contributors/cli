@@ -26,7 +26,7 @@ These are the package scripts available when working on the CLI:
 
 ## All-contributors CLI commands
 
-When the CLI is installed (`all-contributors-cli`) or run via `pnpm dev`, these
+When the CLI is installed (`@all-contributors/cli`) or run via `pnpm dev`, these
 are the subcommands:
 
 | Command                                           | Description                                          |
@@ -50,7 +50,7 @@ This runs all tests without coverage. For coverage (thresholds and reports), use
 `pnpm test:coverage` (see below).
 
 If you want to run tests inside your editor and you use VS Code you can install
-the VitTest extension so tests are discovered and runnable through the VSCode
+the Vitest extension so tests are discovered and runnable through the VSCode
 test runner.
 
 ### Test configuration
@@ -87,10 +87,10 @@ The project uses Codecov to track coverage over time and on pull requests.
 
 #### CI integration
 
-- The workflow `.github/workflows/test-deploy.yml` runs tests with coverage and
+- The workflow `.github/workflows/ci.yml` runs tests with coverage and
   uploads `coverage/lcov.info` to Codecov via a `codecov/codecov-action`
   version.
-- Coverage can appear in PR comments if enabled in the Codecov project.
+- Coverage will appear in PR comments.
 
 #### Configuration
 
@@ -99,10 +99,6 @@ Codecov is configured in `.codecov.yml`:
 - Patch coverage is tracked (coverage of changed code in PRs)
 - Project-level status checks are disabled
 - PR comments are disabled
-
-Codecov now required a token to upload coverage. Uploads use the repository
-secret `secrets.CODECOV_TOKEN` which is scoped to the `all-contributors` org and
-CLI repository.
 
 #### Local usage
 
@@ -156,7 +152,7 @@ The hook runs `lint-staged`, which runs Oxfmt on all staged files.
 
 - The hook is configured on `simple-git-hooks` in the `package.json`.
 - `lint-staged` is configured in `package.json` under the `lint-staged` field.
-- Linting uses `eslint.config.js`.
+- Linting uses `eslint.config.ts`.
 
 ### How to build
 

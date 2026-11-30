@@ -1,21 +1,24 @@
 {
-  "name": "all-contributors-cli",
-  "version": "7.0.3",
+  "name": "@all-contributors/cli",
+  "version": "7.1.0",
   "description": "Tool to easily add recognition for new contributors",
   "keywords": [
     "all-contributors",
     "contributors"
   ],
-  "homepage": "https://github.com/all-contributors/all-contributors-cli#readme",
+  "homepage": "https://allcontributors.org/",
   "bugs": {
-    "url": "https://github.com/all-contributors/all-contributors-cli/issues"
+    "url": "https://github.com/all-contributors/cli/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/all-contributors/cli.git"
   },
   "license": "MIT",
-  "author": "Jeroen Engels <jfm.engels@gmail.com>",
+  "author": {
+    "name": "All Contributors",
+    "url": "https://allcontributors.org"
+  },
   "sideEffects": false,
   "type": "module",
   "main": "dist/api.js",
@@ -53,8 +56,8 @@
     }
   },
   "dependencies": {
+    "@clack/prompts": "^1.9.0",
     "eta": "^4.5.1",
-    "inquirer": "^14.0.2",
     "json-fixer": "^1.6.8",
     "yargs": "^18.0.0",
     "yoctocolors": "^2.1.2"
@@ -62,8 +65,8 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@eslint/markdown": "9.0.0",
-    "@types/node": "26.6.6",
-    "@vitest/coverage-v8": "5.1.1",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
     "eslint": "10.15.0",
     "eslint-plugin-import-x": "4.18.1",
@@ -73,19 +76,22 @@
     "eslint-plugin-yml": "3.10.0",
     "git-cz": "4.9.0",
     "globals": "17.14.0",
-    "knip": "6.47.0",
+    "knip": "6.48.0",
     "lint-staged": "17.6.2",
     "nock": "15.0.6",
-    "oxfmt": "0.79.0",
+    "oxfmt": "0.80.0",
     "prettier": "3.10.1",
     "simple-git-hooks": "2.14.0",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "optionalDependencies": {
     "prettier": "^3"
   },
-  "packageManager": "pnpm@12.22.0",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "changelog-sections": [
+    { "type": "feat", "section": "🚀 Features", "hidden": false },
+    { "type": "fix", "section": "🩹 Bug Fixes", "hidden": false },
+    { "type": "perf", "section": "🏁 Performance Improvements", "hidden": false },
+    { "type": "docs", "hidden": true },
+    { "type": "build", "hidden": true },
+    { "type": "chore", "hidden": true },
+    { "type": "ci", "hidden": true },
+    { "type": "refactor", "hidden": true },
+    { "type": "test", "hidden": true }
+  ],
+  "include-component-in-tag": false,
+  "release-type": "node",
+  "packages": { ".": {} }
+}

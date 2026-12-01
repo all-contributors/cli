@@ -1,81 +1,98 @@
 {
-  "name": "all-contributors-cli",
-  "version": "6.27.0-rc.1",
+  "name": "@all-contributors/cli",
+  "version": "7.1.0",
   "description": "Tool to easily add recognition for new contributors",
-  "bin": {
-    "all-contributors": "dist/cli.js"
-  },
-  "main": "dist/api.js",
-  "files": [
-    "dist"
+  "keywords": [
+    "all-contributors",
+    "contributors"
   ],
-  "engines": {
-    "node": ">=22.22.0"
-  },
-  "scripts": {
-    "add-contributor": "node src/cli.js add",
-    "knip": "knip",
-    "build": "cp -r src dist",
-    "lint": "eslint . && prettier --check --ignore-unknown .",
-    "lint-fix": "eslint --fix . && prettier --write --ignore-unknown .",
-    "test": "vitest",
-    "test-coverage": "vitest --coverage",
-    "commit": "git-cz",
-    "start": "./dist/cli.js",
-    "prepare": "husky",
-    "dev": "./src/cli.js"
-  },
-  "lint-staged": {
-    "*.js": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "!(*.js)": "prettier --ignore-unknown --write"
+  "homepage": "https://allcontributors.org/",
+  "bugs": {
+    "url": "https://github.com/all-contributors/cli/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/all-contributors/cli.git"
   },
-  "type": "module",
-  "keywords": [
-    "all-contributors",
-    "contributors"
-  ],
-  "author": "Jeroen Engels <jfm.engels@gmail.com>",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/all-contributors/all-contributors-cli/issues"
+  "author": {
+    "name": "All Contributors",
+    "url": "https://allcontributors.org"
   },
-  "homepage": "https://github.com/all-contributors/all-contributors-cli#readme",
-  "dependencies": {
-    "all-contributors-types": "^0.1.0",
-    "eta": "^4.5.1",
-    "inquirer": "^14.0.2",
-    "json-fixer": "^1.6.8",
-    "yargs": "^18.0.0",
-    "yoctocolors": "^2.1.2"
+  "sideEffects": false,
+  "type": "module",
+  "main": "dist/api.js",
+  "bin": {
+    "all-contributors": "dist/cli.js"
   },
-  "devDependencies": {
-    "@eslint/js": "^9.39.2",
-    "@vitest/coverage-v8": "^5.0.0",
-    "eslint": "^9.39.2",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-vitest": "^0.5.4",
-    "git-cz": "^4.7.6",
-    "globals": "^17.1.0",
-    "husky": "^9.1.0",
-    "knip": "^6.10.0",
-    "lint-staged": "^17.0.8",
-    "nock": "^14.0.10",
-    "prettier": "^3.8.1",
-    "vitest": "^5.0.0"
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "add-contributor": "node src/cli.js add",
+    "build": "node scripts/build.ts",
+    "commit": "git-cz",
+    "dev": "./src/cli.js",
+    "format": "oxfmt",
+    "knip": "knip",
+    "lint": "eslint .",
+    "prepare": "simple-git-hooks",
+    "start": "./dist/cli.js",
+    "test": "vitest",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts"
   },
-  "optionalDependencies": {
-    "prettier": "^3"
+  "allowScripts": {
+    "simple-git-hooks": false
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "*": "oxfmt --no-error-on-unmatched-pattern"
   },
   "config": {
     "commitizen": {
       "path": "cz-conventional-changelog"
     }
+  },
+  "dependencies": {
+    "@all-contributors/contribution-types": "^0.2.0",
+    "@clack/prompts": "^1.9.0",
+    "eta": "^4.5.1",
+    "json-fixer": "^1.6.8",
+    "yargs": "^18.0.0",
+    "yoctocolors": "^2.1.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@eslint/markdown": "9.0.0",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/eslint-plugin": "1.6.28",
+    "eslint": "10.16.0",
+    "eslint-plugin-import-x": "4.18.1",
+    "eslint-plugin-jsonc": "3.4.2",
+    "eslint-plugin-package-json": "1.14.0",
+    "eslint-plugin-perfectionist": "5.14.0",
+    "eslint-plugin-yml": "3.10.1",
+    "git-cz": "4.9.0",
+    "globals": "17.14.0",
+    "knip": "6.49.0",
+    "lint-staged": "17.6.2",
+    "nock": "15.0.6",
+    "oxfmt": "0.80.0",
+    "prettier": "3.10.1",
+    "simple-git-hooks": "2.14.0",
+    "vitest": "5.1.2"
+  },
+  "optionalDependencies": {
+    "prettier": "^3"
+  },
+  "packageManager": "pnpm@12.24.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -1,20 +1,22 @@
 #!/usr/bin/env node
 
-import path from 'path'
-import yargs from 'yargs'
-import {hideBin} from 'yargs/helpers'
-import * as YoctoColors from 'yoctocolors'
-import inquirer from 'inquirer'
-import {promises as fs} from 'fs'
+import path from 'path';
 
-import {init} from './init/index.js'
-import {generate} from './generate/index.js'
-import * as util from './util/index.js'
-import * as repo from './repo/index.js'
-import {addContributor} from './contributors/index.js'
+import { cancel, intro, isCancel, log, outro, select, spinner } from '@clack/prompts';
+import yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
+import * as YoctoColors from 'yoctocolors';
 
-const cwd = process.cwd()
-const defaultRCFile = path.join(cwd, '.all-contributorsrc')
+import packageJson from '../package.json' with { type: 'json' };
+import { addContributor } from './contributors/index.js';
+import { startGeneration } from './generate/start-generation.js';
+import { init } from './init/index.js';
+import * as repo from './repo/index.js';
+import { cliStatuses } from './util/cliStatuses.js';
+import * as util from './util/index.js';
+
+const cwd = process.cwd();
+const defaultRCFile = path.join(cwd, '.all-contributorsrc');
 
 function getArgs() {
   return yargs(hideBin(process.argv))
@@ -28,18 +30,14 @@ function getArgs() {
     .option('contributorsSortAlphabetically', {
       type: 'boolean',
       default: false,
-      description:
-        'Sort the list of contributors alphabetically in the generated list',
+      description: 'Sort the list of contributors alphabetically in the generated list',
     })
     .help('help')
     .alias('h', 'help')
     .alias('v', 'version')
-    .version()
+    .version(packageJson.version)
     .recommendCommands()
-    .command(
-      'generate',
-      `Generate the list of contributors\n\nUSAGE: all-contributors generate`,
-    )
+    .command('generate', `Generate the list of contributors\n\nUSAGE: all-contributors generate`)
     .command(
       'add',
       `Add a new contributor\n\nUSAGE: all-contributors add <username> <comma-separated contributions>`,
@@ -55,150 +53,155 @@ function getArgs() {
     .boolean('commit')
     .default('files', ['README.md'])
     .default('contributorsPerLine', 7)
-    .default('contributors', []).argv
-}
-
-async function startGeneration(argv) {
-  await Promise.all(
-    argv.files.map(async file => {
-      const filePath = path.join(cwd, file)
-      const fileContent = await fs.readFile(filePath, 'utf8')
-      const newFileContent = generate(argv, argv.contributors, fileContent)
-
-      await fs.writeFile(filePath, newFileContent)
-    }),
-  )
+    .default('contributors', []).argv;
 }
 
 async function addContribution(argv) {
-  const username = argv._[1] === undefined ? undefined : String(argv._[1])
-  const contributions = argv._[2]
+  const username = argv._[1] === undefined ? undefined : String(argv._[1]);
+  const contributions = argv._[2];
 
   // Add or update contributor in the config file
-  const data = await addContributor(argv, username, contributions)
+  const data = await addContributor(argv, username, contributions);
+  if (data === undefined) {
+    return cliStatuses.cancelled;
+  }
 
-  argv.contributors = data.contributors
+  argv.contributors = data.contributors;
 
-  await startGeneration(argv)
+  await startGeneration(argv);
 
   // Commit if configured
   if (argv.commit) {
-    return util.git.commit(argv, data)
+    await util.git.commit(argv, data);
   }
+  return cliStatuses.success;
 }
 
 async function checkContributors(argv) {
-  return repo
-    .getContributors(
-      argv.projectOwner,
-      argv.projectName,
-      argv.repoType,
-      argv.repoHost,
-    )
-    .then(repoContributors => {
-      const checkKey = repo.getCheckKey(argv.repoType)
-      const knownContributions = argv.contributors.reduce((obj, item) => {
-        obj[item[checkKey]] = item.contributions
-        return obj
-      }, {})
-      const knownContributors = argv.contributors.map(
-        contributor => contributor[checkKey],
-      )
+  const s = spinner();
+  s.start('Checking contributors');
 
-      const missingInConfig = repoContributors.filter(
-        key => !knownContributors.includes(key),
-      )
-      const missingFromRepo = knownContributors.filter(key => {
-        return (
-          !repoContributors.includes(key) &&
-          (knownContributions[key].includes('code') ||
-            knownContributions[key].includes('test'))
-        )
-      })
+  const repoContributors = await repo;
 
-      if (missingInConfig.length) {
-        process.stdout.write(
-          YoctoColors.bold('Missing contributors in .all-contributorsrc:\n'),
-        )
-        process.stdout.write(`${missingInConfig.join(', ')}\n`)
-      }
+  s.stop('Validation complete');
 
-      if (missingFromRepo.length) {
-        process.stdout.write('\n')
-        process.stdout.write(
-          YoctoColors.bold(
-            'Unknown contributors found in .all-contributorsrc:\n',
-          ),
-        )
-        process.stdout.write(`${missingFromRepo.join(', ')}\n`)
-      }
-    })
+  const checkKey = repo.getCheckKey(argv.repoType);
+  const knownContributions = argv.contributors.reduce((obj, item) => {
+    obj[item[checkKey]] = item.contributions;
+    return obj;
+  }, {});
+  const knownContributors = argv.contributors.map((contributor) => contributor[checkKey]);
+
+  const missingInConfig = repoContributors.filter((key) => !knownContributors.includes(key));
+  const missingFromRepo = knownContributors.filter((key) => {
+    return (
+      !repoContributors.includes(key) &&
+      (knownContributions[key].includes('code') || knownContributions[key].includes('test'))
+    );
+  });
+
+  if (missingInConfig.length) {
+    log.info(
+      YoctoColors.bold('Missing contributors in .all-contributorsrc:\n') +
+        `${missingInConfig.join(', ')}`,
+    );
+  }
+
+  if (missingFromRepo.length) {
+    log.info(
+      YoctoColors.bold('Unknown contributors found in .all-contributorsrc:\n') +
+        `${missingFromRepo.join(', ')}\n`,
+    );
+  }
+  return cliStatuses.success;
 }
 
-function promptForCommand(argv) {
-  const choices = [
+function promptForCommand() {
+  const options = [
     {
-      name: 'Add new contributor or edit contribution type',
+      label: 'Add new contributor or edit contribution type',
       value: 'add',
     },
     {
-      name: 'Re-generate the contributors list',
+      label: 'Re-generate the contributors list',
       value: 'generate',
     },
     {
-      name: 'Compare contributors from the repository with the credited ones',
+      label: 'Compare contributors from the repository with the credited ones',
       value: 'check',
     },
-  ]
-  const questions = [
-    {
-      type: 'list',
-      name: 'command',
-      message: 'What do you want to do?',
-      choices: choices,
-      when: !argv._[0],
-      default: choices[0].value,
-    },
-  ]
+  ];
 
-  return inquirer.prompt(questions).then(answers => {
-    return answers.command || argv._[0]
-  })
+  return select({
+    message: 'What do you want to do?',
+    options,
+  });
 }
 
 async function run() {
   try {
-    const argv = getArgs()
+    const argv = getArgs();
 
     // Load and merge config file data into argv
     try {
-      const configData = await util.configFile.readConfig(argv.config)
-      Object.assign(argv, configData)
+      const configData = await util.configFile.readConfig(argv.config);
+      Object.assign(argv, configData);
     } catch (error) {
-      if (error instanceof SyntaxError || argv.config !== defaultRCFile) {
-        throw error
+      if (argv.config !== defaultRCFile || error.cause?.code !== 'ENOENT') {
+        throw error;
       }
       // If default config file doesn't exist, that's okay
     }
 
-    const command = await promptForCommand(argv)
+    let command;
+    if (argv._[0]) {
+      command = argv._[0];
+    } else {
+      command = await promptForCommand();
+    }
+
+    if (isCancel(command)) {
+      return;
+    }
+
+    intro('all-contributors-cli');
+    let status = cliStatuses.success;
 
     switch (command) {
       case 'init':
-        return init()
+        status = await init();
+        break;
       case 'generate':
-        return startGeneration(argv)
+        status = await startGeneration(argv);
+        break;
       case 'add':
-        return addContribution(argv)
+        status = await addContribution(argv);
+        break;
       case 'check':
-        return checkContributors(argv)
+        status = await checkContributors(argv);
+        break;
       default:
-        throw new Error(`Unknown command ${command}`)
+        throw new util.UserError(
+          `Unknown command: ${command}\n` +
+            'Valid commands are init, generate, add, and check.\n' +
+            'Run `all-contributors --help` for more details.',
+        );
+    }
+
+    if (status === cliStatuses.cancelled) {
+      return;
+    } else {
+      outro("You're all set!");
     }
   } catch (e) {
-    console.error(e.stack || e.message || e)
-    process.exit(1)
+    if (e instanceof util.UserError) {
+      log.error(e.message);
+    } else {
+      log.error(e.stack || e.message || e);
+    }
+    process.exitCode = 1;
+    cancel('Oops! There was an error.');
   }
 }
 
-run()
+run();

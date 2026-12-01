@@ -1,4 +1,4 @@
-import {defineConfig} from 'vitest/config'
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   resolve: {
@@ -10,6 +10,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['lcov', 'html', 'text'],
+      include: ['src/**/*.js'],
       thresholds: {
         branches: 50,
         functions: 40,
@@ -22,4 +23,4 @@ export default defineConfig({
     globals: false,
     include: ['src/**/__tests__/**/*.js'],
   },
-})
+});

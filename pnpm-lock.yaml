@@ -247,8 +247,8 @@ importers:
         specifier: 17.6.3
         version: 17.6.3
       nock:
-        specifier: 15.0.6
-        version: 15.0.6(supports-color@7.2.0)
+        specifier: 15.0.7
+        version: 15.0.7(supports-color@7.2.0)
       oxfmt:
         specifier: 0.80.0
         version: 0.80.0
@@ -1825,8 +1825,8 @@ packages:
     resolution: {integrity: sha512-kKHJhxwpR/Okycz4HhQKKlhWe4ASEfPgkSWNmKFHd7+ezuQlxkA5cM3+XkBPvm1gmHen3w53qsYAv+8GwRrBlg==}
     engines: {node: '>=18'}
 
-  nock@15.0.6:
-    resolution: {integrity: sha512-eyOJ1wemcgJZ+PQC3lecfF3gQc2SAmGlQ4mHGfFXcOa/+7v0qjnX+ft/NV2F+4vCwzkXZqik3gS6ZIjh+QcigQ==}
+  nock@15.0.7:
+    resolution: {integrity: sha512-BH7UHCRo/zHX0PT0oyz6RH0KZwkYo6TiSF5eJ3gg8lrvtSW6aKiNAXTmWUbHxmjMfvvrTT0ygl7/WM15XoAthg==}
     engines: {node: '>=22.20.0'}
 
   npm-package-arg@13.0.2:
@@ -3728,7 +3728,7 @@ snapshots:
 
   natural-orderby@5.0.0: {}
 
-  nock@15.0.6(supports-color@7.2.0):
+  nock@15.0.7(supports-color@7.2.0):
     dependencies:
       '@mswjs/interceptors': 0.45.14(supports-color@7.2.0)
     transitivePeerDependencies:

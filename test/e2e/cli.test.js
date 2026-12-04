@@ -64,6 +64,29 @@ describe('cli e2e', () => {
     expect(files.split('\n').sort()).toEqual(['.all-contributorsrc', 'README.md']);
   });
 
+  it('add --commit=false overrides commit: true in the config', async ({
+    gitProjectWithCommitEnabled,
+  }) => {
+    const initialCommit = await runGit(['rev-parse', 'HEAD'], {
+      cwd: gitProjectWithCommitEnabled,
+    });
+
+    const result = await runCli(['add', 'octocat', 'doc', '--commit=false'], {
+      cwd: gitProjectWithCommitEnabled,
+    });
+    const currentCommit = await runGit(['rev-parse', 'HEAD'], {
+      cwd: gitProjectWithCommitEnabled,
+    });
+    const changedFiles = await runGit(['status', '--short'], {
+      cwd: gitProjectWithCommitEnabled,
+    });
+
+    expect(result.code).toBe(0);
+    expect(currentCommit).toBe(initialCommit);
+    expect(changedFiles).toContain('.all-contributorsrc');
+    expect(changedFiles).toContain('README.md');
+  });
+
   it('add --commit does not run the commit message in a shell', async ({ gitProject }) => {
     const commitTemplate = 'docs: update @octocat & echo pwned > pwned.txt &';
     const result = await runCli(

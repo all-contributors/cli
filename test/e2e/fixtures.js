@@ -8,6 +8,7 @@ import { test } from 'vitest';
 import { runGit } from './run-cli.js';
 
 const config = {
+  commit: false,
   projectName: 'test-project',
   projectOwner: 'test-owner',
   files: ['README.md'],
@@ -28,9 +29,20 @@ const readme = `# Test project
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 `;
 
-async function writeProject(dir) {
-  await writeFile(path.join(dir, '.all-contributorsrc'), JSON.stringify(config, null, 2));
+async function writeProject(dir, projectConfig = config) {
+  await writeFile(path.join(dir, '.all-contributorsrc'), JSON.stringify(projectConfig, null, 2));
   await writeFile(path.join(dir, 'README.md'), readme);
+}
+
+async function writeGitProject(dir, projectConfig = config) {
+  await mkdir(dir);
+  await writeProject(dir, projectConfig);
+  await runGit(['init', '--quiet'], { cwd: dir });
+  await runGit(['config', 'user.name', 'Test'], { cwd: dir });
+  await runGit(['config', 'user.email', 'test@example.com'], { cwd: dir });
+  await runGit(['config', 'commit.gpgsign', 'false'], { cwd: dir });
+  await runGit(['add', '.'], { cwd: dir });
+  await runGit(['commit', '--quiet', '-m', 'init'], { cwd: dir });
 }
 
 export const it = test.extend({
@@ -76,14 +88,14 @@ export const it = test.extend({
   gitProject: async ({ tmpDir }, use) => {
     const dir = path.join(tmpDir, 'my project');
 
-    await mkdir(dir);
-    await writeProject(dir);
-    await runGit(['init', '--quiet'], { cwd: dir });
-    await runGit(['config', 'user.name', 'Test'], { cwd: dir });
-    await runGit(['config', 'user.email', 'test@example.com'], { cwd: dir });
-    await runGit(['config', 'commit.gpgsign', 'false'], { cwd: dir });
-    await runGit(['add', '.'], { cwd: dir });
-    await runGit(['commit', '--quiet', '-m', 'init'], { cwd: dir });
+    await writeGitProject(dir);
+    await use(dir);
+  },
+
+  gitProjectWithCommitEnabled: async ({ tmpDir }, use) => {
+    const dir = path.join(tmpDir, 'my project');
+
+    await writeGitProject(dir, { ...config, commit: true });
     await use(dir);
   },
 });

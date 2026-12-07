@@ -211,6 +211,7 @@ Thanks goes to these wonderful people
       <td align="center" valign="top" width="16.66%"><a href="https://calldata.space"><img src="https://avatars.githubusercontent.com/u/5038030?v=4&size=100" width="100px" height="100px" alt="Charlike Mike Reagent"/><br /><sub><b>Charlike Mike Reagent</b></sub></a><br /><a href="https://github.com/all-contributors/cli/commits?author=tunnckocore" title="Code">💻</a></td>
       <td align="center" valign="top" width="16.66%"><a href="https://github.com/tyler-reitz"><img src="https://avatars.githubusercontent.com/u/8248045?v=4&size=100" width="100px" height="100px" alt="Tyler Reitz"/><br /><sub><b>Tyler Reitz</b></sub></a><br /><a href="https://github.com/all-contributors/cli/commits?author=tyler-reitz" title="Code">💻</a></td>
       <td align="center" valign="top" width="16.66%"><a href="http://www.extrapepperoni.com/"><img src="https://avatars.githubusercontent.com/u/355322?v=4&size=100" width="100px" height="100px" alt="Chris Pepper"/><br /><sub><b>Chris Pepper</b></sub></a><br /><a href="#ideas-reppep" title="Ideas, Planning, & Feedback">🤔</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="http://endel.dev"><img src="https://avatars.githubusercontent.com/u/130494?v=4&size=100" width="100px" height="100px" alt="Endel Dreyer"/><br /><sub><b>Endel Dreyer</b></sub></a><br /><a href="#ideas-endel" title="Ideas, Planning, & Feedback">🤔</a></td>
     </tr>
   </tbody>
 </table>

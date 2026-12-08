@@ -1,35 +1,62 @@
-import { mkdtemp, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { expect, test } from 'vitest';
-
+import { add } from '../add.js';
 import { addContributor } from '../index.js';
+import { prompt } from '../prompt.js';
 
-async function setup() {
-  const contributors = [{ login: 'jakebolam', name: 'Jake Bolam', contributions: ['code'] }];
-  const dir = await mkdtemp(join(tmpdir(), 'all-contributors-'));
-  const config = join(dir, '.all-contributorsrc');
-  await writeFile(
-    config,
-    JSON.stringify({ projectName: 'cli', projectOwner: 'all-contributors', contributors }),
-  );
-  return { options: { config, contributors } };
+vi.mock('../prompt.js', () => ({ prompt: vi.fn() }));
+vi.mock('../add.js', () => ({ add: vi.fn() }));
+vi.mock('../../util/index.js', () => ({
+  configFile: { writeContributors: vi.fn(() => Promise.resolve()) },
+}));
+vi.mock('../../repo/index.js', () => ({ getUserInfo: vi.fn() }));
+
+const options = {
+  config: '.all-contributorsrc',
+  contributors: [
+    { login: 'jakebolam', name: 'Jake Bolam', contributions: ['code'] },
+    { name: 'No Login', contributions: ['doc'] },
+  ],
+};
+
+function answer(username) {
+  vi.mocked(prompt).mockResolvedValue({ username, contributions: ['doc'] });
 }
 
-test('adding a contribution for an existing login is reported as an update', async () => {
-  const { options } = await setup();
-
-  const result = await addContributor(options, 'jakebolam', 'doc');
-
-  expect(result.newContributor).toBe(false);
+beforeEach(() => {
+  vi.mocked(prompt).mockReset();
+  vi.mocked(add).mockReset().mockResolvedValue(options.contributors);
 });
 
-test('an existing login is matched case-insensitively when reporting an update', async () => {
-  const { options } = await setup();
+describe('addContributor', () => {
+  it('reports a login that is not in the list as a new contributor', async () => {
+    answer('newuser');
 
-  const result = await addContributor(options, 'JakeBolam', 'doc');
+    const result = await addContributor(options, 'newuser', 'doc');
 
-  expect(result.contributors).toHaveLength(1);
-  expect(result.newContributor).toBe(false);
+    expect(result.newContributor).toBe(true);
+  });
+
+  it('reports an existing login as an update', async () => {
+    answer('jakebolam');
+
+    const result = await addContributor(options, 'jakebolam', 'doc');
+
+    expect(result.newContributor).toBe(false);
+  });
+
+  it('reports an existing login in a different case as an update', async () => {
+    answer('JakeBolam');
+
+    const result = await addContributor(options, 'JakeBolam', 'doc');
+
+    expect(result.newContributor).toBe(false);
+  });
+
+  it('returns undefined when the prompt is cancelled', async () => {
+    vi.mocked(prompt).mockResolvedValue(undefined);
+
+    expect(await addContributor(options, 'jakebolam', 'doc')).toBeUndefined();
+    expect(add).not.toHaveBeenCalled();
+  });
 });

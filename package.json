@@ -45,7 +45,7 @@
     "simple-git-hooks": false
   },
   "simple-git-hooks": {
-    "pre-commit": "npx lint-staged"
+    "pre-commit": "pnpm lint-staged"
   },
   "lint-staged": {
     "*": "oxfmt --no-error-on-unmatched-pattern"

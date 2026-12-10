@@ -41,11 +41,9 @@ export default defineConfig([
   {
     extends: [vitestPlugin.configs.recommended],
     files: ['**/__tests__/**/*.js'],
-    languageOptions: {
-      globals: globals.node,
-    },
     rules: {
       'vitest/prefer-to-have-length': 'error',
+      'vitest/require-top-level-describe': 'error',
     },
   },
   {

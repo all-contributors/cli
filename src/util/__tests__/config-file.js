@@ -2,7 +2,7 @@ import { promises as fs } from 'fs';
 import os from 'os';
 import path from 'path';
 
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 
 import { readConfig, writeConfig, writeContributors } from '../config-file.js';
 import { UserError } from '../user-error.js';
@@ -36,41 +36,6 @@ const NoFilesConfigFile = {
   files: [],
 };
 
-test('Reading an absent configuration file throws a helpful UserError', async () => {
-  const result = readConfig(absentFile);
-
-  await expect(result).rejects.toBeInstanceOf(UserError);
-  await expect(result).rejects.toThrow(absentConfigFileExpected);
-});
-
-test('Reading a configuration file with malformed JSON throws a UserError', async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'all-contributors-'));
-  const configPath = path.join(directory, '.all-contributorsrc');
-  await fs.writeFile(configPath, '{');
-
-  await expect(readConfig(configPath)).rejects.toBeInstanceOf(UserError);
-});
-
-test('Writing contributors in an absent configuration file throws a helpful error', async () => {
-  await expect(writeContributors(absentFile, [])).rejects.toThrow(absentConfigFileExpected);
-});
-
-test('Should throw error and not allow editing config file if project name or owner is not set', async () => {
-  await expect(writeConfig(incompleteConfigFilePath, NoOwnerConfigFile)).rejects.toThrow(
-    `Error! Project owner is not set in ${incompleteConfigFilePath}`,
-  );
-
-  await expect(writeConfig(incompleteConfigFilePath, NoNameConfigFile)).rejects.toThrow(
-    `Error! Project name is not set in ${incompleteConfigFilePath}`,
-  );
-});
-
-test(`throws if 'files' was overridden in .all-contributorsrc and is empty`, async () => {
-  await expect(writeConfig(incompleteConfigFilePath, NoFilesConfigFile)).rejects.toThrow(
-    `Error! Project files was overridden and is empty in ${incompleteConfigFilePath}`,
-  );
-});
-
 async function createConfigFile(content) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'all-contributors-'));
   const configPath = path.join(directory, '.all-contributorsrc');
@@ -84,24 +49,66 @@ const MinimalConfigFile = {
   contributors: [],
 };
 
-test('reading a config file without repoType or commitConvention applies their defaults', async () => {
-  const configPath = await createConfigFile(MinimalConfigFile);
+describe('configFile', () => {
+  describe('readConfig', () => {
+    test('Reading an absent configuration file throws a helpful UserError', async () => {
+      const result = readConfig(absentFile);
 
-  expect(await readConfig(configPath)).toEqual({
-    ...MinimalConfigFile,
-    commitConvention: 'angular',
-    repoType: 'github',
+      await expect(result).rejects.toBeInstanceOf(UserError);
+      await expect(result).rejects.toThrow(absentConfigFileExpected);
+    });
+
+    test('Reading a configuration file with malformed JSON throws a UserError', async () => {
+      const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'all-contributors-'));
+      const configPath = path.join(directory, '.all-contributorsrc');
+      await fs.writeFile(configPath, '{');
+
+      await expect(readConfig(configPath)).rejects.toBeInstanceOf(UserError);
+    });
+
+    test('reading a config file without repoType or commitConvention applies their defaults', async () => {
+      const configPath = await createConfigFile(MinimalConfigFile);
+
+      expect(await readConfig(configPath)).toEqual({
+        ...MinimalConfigFile,
+        commitConvention: 'angular',
+        repoType: 'github',
+      });
+    });
   });
-});
 
-test('writing contributors does not add default repoType or commitConvention to the config file', async () => {
-  const configPath = await createConfigFile(MinimalConfigFile);
-  const contributors = [{ login: 'jfmengels', contributions: ['code'] }];
+  describe('writeConfig', () => {
+    test('Should throw error and not allow editing config file if project name or owner is not set', async () => {
+      await expect(writeConfig(incompleteConfigFilePath, NoOwnerConfigFile)).rejects.toThrow(
+        `Error! Project owner is not set in ${incompleteConfigFilePath}`,
+      );
 
-  await writeContributors(configPath, contributors);
+      await expect(writeConfig(incompleteConfigFilePath, NoNameConfigFile)).rejects.toThrow(
+        `Error! Project name is not set in ${incompleteConfigFilePath}`,
+      );
+    });
 
-  expect(JSON.parse(await fs.readFile(configPath, 'utf-8'))).toEqual({
-    ...MinimalConfigFile,
-    contributors,
+    test(`throws if 'files' was overridden in .all-contributorsrc and is empty`, async () => {
+      await expect(writeConfig(incompleteConfigFilePath, NoFilesConfigFile)).rejects.toThrow(
+        `Error! Project files was overridden and is empty in ${incompleteConfigFilePath}`,
+      );
+    });
+  });
+
+  describe('writeContributors', () => {
+    test('Writing contributors in an absent configuration file throws a helpful error', async () => {
+      await expect(writeContributors(absentFile, [])).rejects.toThrow(absentConfigFileExpected);
+    });
+    test('writing contributors does not add default repoType or commitConvention to the config file', async () => {
+      const configPath = await createConfigFile(MinimalConfigFile);
+      const contributors = [{ login: 'jfmengels', contributions: ['code'] }];
+
+      await writeContributors(configPath, contributors);
+
+      expect(JSON.parse(await fs.readFile(configPath, 'utf-8'))).toEqual({
+        ...MinimalConfigFile,
+        contributors,
+      });
+    });
   });
 });

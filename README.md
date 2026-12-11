@@ -213,6 +213,9 @@ Thanks goes to these wonderful people
       <td align="center" valign="top" width="16.66%"><a href="http://www.extrapepperoni.com/"><img src="https://avatars.githubusercontent.com/u/355322?v=4&size=100" width="100px" height="100px" alt="Chris Pepper"/><br /><sub><b>Chris Pepper</b></sub></a><br /><a href="#ideas-reppep" title="Ideas, Planning, & Feedback">🤔</a></td>
       <td align="center" valign="top" width="16.66%"><a href="http://meijer.ws"><img src="https://avatars.githubusercontent.com/u/1196524?v=4&size=100" width="100px" height="100px" alt="Stephan Meijer"/><br /><sub><b>Stephan Meijer</b></sub></a><br /><a href="#ideas-smeijer" title="Ideas, Planning, & Feedback">🤔</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/TruTruMaster"><img src="https://avatars.githubusercontent.com/u/238554143?v=4&size=100" width="100px" height="100px" alt="trutrumaster"/><br /><sub><b>trutrumaster</b></sub></a><br /><a href="https://github.com/all-contributors/cli/commits?author=trutrumaster" title="Code">💻</a></td>
+    </tr>
   </tbody>
 </table>
 

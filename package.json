@@ -87,7 +87,7 @@
   "optionalDependencies": {
     "prettier": "^3"
   },
-  "packageManager": "pnpm@12.27.0",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": ">=22.22.0"
   },

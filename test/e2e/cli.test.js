@@ -64,6 +64,19 @@ describe('cli e2e', () => {
     expect(files.split('\n').sort()).toEqual(['.all-contributorsrc', 'README.md']);
   });
 
+  it('add --commit with an existing login in a different case commits an update', async ({
+    gitProject,
+  }) => {
+    const result = await runCli(['add', 'OctoCat', 'doc', '--commit'], { cwd: gitProject });
+    const subject = await runGit(['log', '-1', '--format=%s'], { cwd: gitProject });
+    const config = JSON.parse(await readFile(path.join(gitProject, '.all-contributorsrc'), 'utf8'));
+
+    expect(result.code).toBe(0);
+    expect(subject).toBe('docs: update @OctoCat as a contributor');
+    expect(config.contributors).toHaveLength(1);
+    expect(config.contributors[0].contributions).toEqual(['code', 'doc']);
+  });
+
   it('add --commit=false overrides commit: true in the config', async ({
     gitProjectWithCommitEnabled,
   }) => {

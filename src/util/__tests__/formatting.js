@@ -1,6 +1,6 @@
 import path from 'path';
 
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 
 import { formatConfig } from '../formatting.js';
 
@@ -24,14 +24,16 @@ const presentConfigFileExpected = `{
 	]
 }`;
 
-test('falls back to JSON.stringify when the configPath cannot resolve to a config', async () => {
-  const output = await formatConfig(absentFile, content);
+describe('formatConfig', () => {
+  test('falls back to JSON.stringify when the configPath cannot resolve to a config', async () => {
+    const output = await formatConfig(absentFile, content);
 
-  expect(output).toBe(absentConfigFileExpected);
-});
+    expect(output).toBe(absentConfigFileExpected);
+  });
 
-test('uses Prettier when the configPath can resolve to a config', async () => {
-  const output = await formatConfig(presentFile, content);
+  test('uses Prettier when the configPath can resolve to a config', async () => {
+    const output = await formatConfig(presentFile, content);
 
-  expect(output).toBe(presentConfigFileExpected);
+    expect(output).toBe(presentConfigFileExpected);
+  });
 });

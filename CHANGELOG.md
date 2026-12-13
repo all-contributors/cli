@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.1](https://github.com/all-contributors/cli/compare/v7.2.0...v7.2.1) (2026-12-13)
+
+
+### 🩹 Bug Fixes
+
+* add alt text to the all contributors logo in generated table footer ([#782](https://github.com/all-contributors/cli/issues/782)) ([66c45a9](https://github.com/all-contributors/cli/commit/66c45a93a42cf577774ac66230846a2eda641183))
+* report existing contributors as updates regardless of login case ([#760](https://github.com/all-contributors/cli/issues/760)) ([c98152b](https://github.com/all-contributors/cli/commit/c98152b9528425cc5a8abd6f94bbeca742c7bdc5))
+
 ## [7.2.0](https://github.com/all-contributors/cli/compare/v7.1.0...v7.2.0) (2026-12-04)
 
 

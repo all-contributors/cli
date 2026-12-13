@@ -11,6 +11,7 @@
   "repoHost": "https://github.com",
   "commitConvention": "angular",
   "commitType": "docs",
+  "badgeTemplate": "[![All Contributors](https://img.shields.io/github/all-contributors/all-contributors/cli?color=ee8449&style=flat-square)](#contributors-)",
   "contributors": [
     {
       "login": "jfmengels",

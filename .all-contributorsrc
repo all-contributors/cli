@@ -1037,6 +1037,15 @@
       "contributions": [
         "bug"
       ]
+    },
+    {
+      "login": "expected",
+      "name": "expected",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5021103?v=4",
+      "profile": "https://github.com/expected",
+      "contributions": [
+        "test"
+      ]
     }
   ]
 }

@@ -217,6 +217,7 @@ Thanks goes to these wonderful people
       <td align="center" valign="top" width="16.66%"><a href="https://github.com/TruTruMaster"><img src="https://avatars.githubusercontent.com/u/238554143?v=4&size=100" width="100px" height="100px" alt="trutrumaster"/><br /><sub><b>trutrumaster</b></sub></a><br /><a href="https://github.com/all-contributors/cli/commits?author=trutrumaster" title="Code">💻</a></td>
       <td align="center" valign="top" width="16.66%"><a href="https://github.com/Zenigata"><img src="https://avatars.githubusercontent.com/u/1022393?v=4&size=100" width="100px" height="100px" alt="Johan Bonneau"/><br /><sub><b>Johan Bonneau</b></sub></a><br /><a href="#ideas-zenigata" title="Ideas, Planning, & Feedback">🤔</a></td>
       <td align="center" valign="top" width="16.66%"><a href="http://dramsch.net"><img src="https://avatars.githubusercontent.com/u/2620316?v=4&size=100" width="100px" height="100px" alt="Jesper Dramsch"/><br /><sub><b>Jesper Dramsch</b></sub></a><br /><a href="https://github.com/all-contributors/cli/issues?q=author%3AJesperDramsch" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/expected"><img src="https://avatars.githubusercontent.com/u/5021103?v=4&size=100" width="100px" height="100px" alt="expected"/><br /><sub><b>expected</b></sub></a><br /><a href="https://github.com/all-contributors/cli/commits?author=expected" title="Tests">⚠️</a></td>
     </tr>
   </tbody>
 </table>

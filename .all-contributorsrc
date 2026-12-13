@@ -1028,6 +1028,15 @@
       "contributions": [
         "ideas"
       ]
+    },
+    {
+      "login": "JesperDramsch",
+      "name": "Jesper Dramsch",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2620316?v=4",
+      "profile": "http://dramsch.net",
+      "contributions": [
+        "bug"
+      ]
     }
   ]
 }

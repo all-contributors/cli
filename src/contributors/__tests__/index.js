@@ -23,12 +23,12 @@ function answer(username) {
   vi.mocked(prompt).mockResolvedValue({ username, contributions: ['doc'] });
 }
 
-beforeEach(() => {
-  vi.mocked(prompt).mockReset();
-  vi.mocked(add).mockReset().mockResolvedValue(options.contributors);
-});
-
 describe('addContributor', () => {
+  beforeEach(() => {
+    vi.mocked(prompt).mockReset();
+    vi.mocked(add).mockReset().mockResolvedValue(options.contributors);
+  });
+
   it('reports a login that is not in the list as a new contributor', async () => {
     answer('newuser');
 

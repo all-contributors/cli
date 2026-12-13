@@ -10,12 +10,6 @@ const prompts = vi.hoisted(() => ({
 
 vi.mock('@clack/prompts', () => prompts);
 
-beforeEach(() => {
-  prompts.isCancel.mockReset().mockReturnValue(false);
-  prompts.multiselect.mockReset().mockResolvedValue(['code']);
-  prompts.text.mockReset().mockResolvedValue('new-user');
-});
-
 function fixtures() {
   const options = {
     repoType: 'github',
@@ -47,6 +41,12 @@ function fixtures() {
 }
 
 describe('prompt', () => {
+  beforeEach(() => {
+    prompts.isCancel.mockReset().mockReturnValue(false);
+    prompts.multiselect.mockReset().mockResolvedValue(['code']);
+    prompts.text.mockReset().mockResolvedValue('new-user');
+  });
+
   it('should throw error if all contribution types are invalid', async () => {
     const options = fixtures();
     const username = 'userName';

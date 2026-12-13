@@ -45,7 +45,7 @@
     "simple-git-hooks": false
   },
   "simple-git-hooks": {
-    "pre-commit": "npx lint-staged"
+    "pre-commit": "pnpm lint-staged"
   },
   "lint-staged": {
     "*": "oxfmt --no-error-on-unmatched-pattern"
@@ -56,6 +56,7 @@
     }
   },
   "dependencies": {
+    "@all-contributors/contribution-types": "^0.2.1",
     "@clack/prompts": "^1.9.0",
     "eta": "^4.5.1",
     "json-fixer": "^1.6.8",
@@ -76,10 +77,10 @@
     "eslint-plugin-yml": "3.10.1",
     "git-cz": "4.9.0",
     "globals": "17.15.0",
-    "knip": "6.51.1",
-    "lint-staged": "17.6.3",
+    "knip": "6.54.0",
+    "lint-staged": "17.7.0",
     "nock": "15.0.7",
-    "oxfmt": "0.81.0",
+    "oxfmt": "0.82.0",
     "prettier": "3.10.2",
     "simple-git-hooks": "2.14.0",
     "vitest": "5.1.2"
@@ -87,7 +88,7 @@
   "optionalDependencies": {
     "prettier": "^3"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": ">=22.22.0"
   },

@@ -1,76 +1,60 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+# Welcome to the :sparkles: All Contributors :sparkles: Command Line Interface (CLI)
 
-- [The problem](#the-problem)
-- [This solution](#this-solution)
-- [Using the CLI](#using-the-cli)
-- [Contributors ✨](#contributors-)
-- [LICENSE](#license)
+<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+[![All Contributors](https://img.shields.io/github/all-contributors/all-contributors/cli?color=ee8449&style=flat-square)](#contributors-)
+<!-- ALL-CONTRIBUTORS-BADGE:END -->
 
-> [There is now a GitHub Bot](https://github.com/all-contributors/all-contributors-bot)
-> for automating the maintenance of your contributors table ✨<br />Say goodbye
-> to command line tool dependencies and hello to the
-> [@all-contributors bot 🤖](https://github.com/all-contributors/all-contributors-bot)
-
-<h1 align="center">
-  All Contributors: CLI
-</h1>
-<p align="center" style="font-size: 1.2rem;">Automate acknowledging contributors to your open source projects</p>
-
-<hr />
-
-<table>
-    <caption>Read this documentation in the following languages</caption>
-    <tbody>
-        <tr>
-            <td><a href="https://allcontributors.org/ko/cli/">한국어</a></td>
-            <td><a href="https://allcontributors.org/zh/cli/">中文</a></td>
-            <td><a href="https://allcontributors.org/id/cli/">Bahasa Indonesia</a></td>
-            <td><a href="https://allcontributors.org/de/cli/">Deutsch</a></td>
-            <td><a href="https://allcontributors.org/pl/cli/">Polski</a></td>
-        </tr>
-        <tr>
-            <td><a href="https://allcontributors.org/en/cli/">English</a></td>
-            <td><a href="https://allcontributors.org/pt/cli/">Português</a></td>
-            <td><a href="https://allcontributors.org/es/cli/">Español</a></td>
-            <td><a href="https://allcontributors.org/fr/cli/">Français</a></td>
-            <td><a href="https://allcontributors.org/ru/cli/">Русский</a></td>
-            <td><a href="https://allcontributors.org/ja/cli/">日本語</a></td>
-        </tr>
-    </tbody>
-</table>
-
-[![License: MIT](https://img.shields.io/badge/%F0%9F%93%9D_license-MIT-21bb42.svg)](https://github.com/michaelfaith/mfaith-create/blob/main/LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/%F0%9F%93%9D_license-MIT-21bb42.svg)](LICENSE.md)
 [![Code Coverage](https://codecov.io/gh/all-contributors/cli/branch/main/graph/badge.svg?token=jHIrCqevli)](https://codecov.io/gh/all-contributors/cli)
 [![Version](https://img.shields.io/npm/v/@all-contributors/cli.svg)](https://www.npmjs.com/package/@all-contributors/cli)
-[![All Contributors](https://img.shields.io/badge/all_contributors-37-orange.svg?style=flat-square)](#contributors-)
 [![Star on Github](https://img.shields.io/github/stars/all-contributors/cli.svg?style=social)](https://github.com/all-contributors/cli/stargazers)
 
-## The problem
+:sparkles: Recognize everyone who contributes to your open source project, right from the command line. :sparkles:
 
-You want to implement the
-[All Contributors](https://github.com/all-contributors/all-contributors) spec,
-but don't want to maintain the table by hand
+> [!NOTE]
+> We're looking for translators! The All Contributors docs used to be available
+> in several languages, and we'd love to bring them back.
+> [Learn how to help with translations](https://allcontributors.org/en/project/contributing/translations/).
 
-## This solution
+## What the CLI does
 
-This is a tool to help automate adding contributor acknowledgements according to
-the [all-contributors](https://github.com/all-contributors/all-contributors)
-specification for your GitHub or GitLab repository.
+The CLI adds the people who contribute to your project to a contributors table
+in your README, and it credits work beyond code too: docs, design, ideas,
+reviews and more. It follows the
+[All Contributors specification](https://allcontributors.org/en/project/specification/requirements/)
+and works with GitHub and GitLab repositories. Use it to:
+
+- **Set up** your project with `all-contributors init`.
+- **Add** a contributor and their contribution types with
+  `all-contributors add`.
+- **Regenerate** the contributors table and badge with
+  `all-contributors generate`.
+- **Check** for repository contributors who aren't in your table yet with
+  `all-contributors check`.
 
 ## Using the CLI
 
-If you're looking to use the CLI, head over to
-[the cli docs on allcontributors.org](https://allcontributors.org/docs/en/cli/).
-The All Contributors website contains all the information required to install,
-configure and use the CLI.
+To learn how to install, configure and use the CLI, see the
+[CLI docs](https://allcontributors.org/en/cli/) on allcontributors.org.
+
+> [!TIP]
+> Prefer not to use the command line? The
+> [All Contributors GitHub App](https://allcontributors.org/en/app/) updates
+> your contributors table for you from issue and pull request comments.
+
+## Contribute to the CLI
+
+We'd love your help, whether you fix a typo, report a bug or add a feature.
+Start with our
+[contributing guidelines](https://allcontributors.org/en/project/contributing/guidelines/),
+then see [Maintaining the CLI](https://allcontributors.org/en/project/maintaining/cli/)
+to learn how to run and test it locally.
 
 ## Contributors ✨
 
-Thanks goes to these wonderful people
-([emoji key](https://allcontributors.org/en/reference/emoji-key/)):
+Thanks go to these wonderful people
+([emoji key](https://allcontributors.org/en/project/specification/emoji-key/)):
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->

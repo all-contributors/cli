@@ -223,8 +223,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-plugin-import-x:
-        specifier: 4.20.0
-        version: 4.20.0(@typescript-eslint/utils@8.74.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+        specifier: 4.20.1
+        version: 4.20.1(@typescript-eslint/utils@8.74.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint-plugin-jsonc:
         specifier: 3.4.2
         version: 3.4.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -1304,8 +1304,8 @@ packages:
       '@eslint/json':
         optional: true
 
-  eslint-plugin-import-x@4.20.0:
-    resolution: {integrity: sha512-wTzblHd5CxJMHVeVixJPw6RcKdnadqcr2Wmb8HRCZ+uMsQochCBKSV30FnvfkaXjBipFzTHTB11nUvdvDdAIVA==}
+  eslint-plugin-import-x@4.20.1:
+    resolution: {integrity: sha512-IcZuM1yJuLoZKuzc8n01LYq3OypwoH3A1n/99GWTkNFLXPrI9m2tRo25cphslqsZS1E2+UEIuRdbn0PIP2l/lQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       '@typescript-eslint/parser': '*'
@@ -1805,8 +1805,8 @@ packages:
   micromark@4.0.3:
     resolution: {integrity: sha512-oGYfQzHSG5dOMovQcJ3fyTmZlWAWpi0XA0sJwJs+i6OT88o1+Jtw/8z0CmdowSLxGhhFK89rQ/oXph/wN02PNw==}
 
-  minimatch@11.0.10:
-    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+  minimatch@11.0.13:
+    resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
     engines: {node: 20 || >=22}
 
   ms@2.1.3:
@@ -2338,7 +2338,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.10
+      minimatch: 11.0.13
     transitivePeerDependencies:
       - supports-color
 
@@ -2734,7 +2734,7 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/visitor-keys': 8.74.0
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.10
+      minimatch: 11.0.13
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -3000,9 +3000,8 @@ snapshots:
       esquery: 1.7.0
       jsonc-eslint-parser: 3.3.2
 
-  eslint-plugin-import-x@4.20.0(@typescript-eslint/utils@8.74.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0):
+  eslint-plugin-import-x@4.20.1(@typescript-eslint/utils@8.74.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
-      '@typescript-eslint/types': 8.74.0
       cjs-module-lexer: 2.3.0
       comment-parser: 1.4.11
       debug: 4.4.3(supports-color@7.2.0)
@@ -3010,7 +3009,7 @@ snapshots:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-import-context: 0.1.9(unrs-resolver@1.13.0)
       is-glob: 4.0.3
-      minimatch: 11.0.10
+      minimatch: 11.0.13
       semver: 7.8.6
       stable-hash-x: 0.2.0
       unrs-resolver: 1.13.0
@@ -3112,7 +3111,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.10
+      minimatch: 11.0.13
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -3725,7 +3724,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  minimatch@11.0.10:
+  minimatch@11.0.13:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.2

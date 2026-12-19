@@ -177,8 +177,20 @@ describe('add', () => {
     });
   });
 
-  test(`should update an existing contributor's contributions if an existing type is removed`, () => {
+  test(`should preserve existing contributions when an existing type is re-added`, () => {
     const { options } = fixtures();
+    const username = 'login2';
+    const contributions = ['code'];
+
+    return add(options, username, contributions, mockInfoFetcher).then((contributors) => {
+      expect(contributors).toHaveLength(options.contributors.length);
+      expect(contributors[1]).toEqual(options.contributors[1]);
+    });
+  });
+
+  test(`should replace existing contributions when options.replace is enabled`, () => {
+    const { options } = fixtures();
+    options.replace = true;
     const username = 'login2';
     const contributions = ['code'];
 
@@ -190,6 +202,30 @@ describe('add', () => {
         avatar_url: 'www.avatar.url',
         profile: 'www.profile.url',
         contributions: ['code'],
+      });
+    });
+  });
+
+  test(`should preserve all existing contributions when adding a subset that includes an existing type (#371)`, () => {
+    const options = {
+      contributors: [
+        {
+          login: 'login1',
+          name: 'Some name',
+          avatar_url: 'www.avatar.url',
+          profile: 'www.profile.url',
+          contributions: ['code', 'bug'],
+        },
+      ],
+    };
+    const username = 'login1';
+    const contributions = ['code'];
+
+    return add(options, username, contributions, mockInfoFetcher).then((contributors) => {
+      expect(contributors).toHaveLength(options.contributors.length);
+      expect(contributors[0]).toEqual({
+        ...options.contributors[0],
+        contributions: ['code', 'bug'],
       });
     });
   });

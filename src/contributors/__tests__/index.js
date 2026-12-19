@@ -59,4 +59,25 @@ describe('addContributor', () => {
     expect(await addContributor(options, 'jakebolam', 'doc')).toBeUndefined();
     expect(add).not.toHaveBeenCalled();
   });
+
+  it('enables replacement when contributions are selected interactively', async () => {
+    answer('jakebolam');
+
+    await addContributor(options, 'jakebolam', undefined);
+
+    expect(add).toHaveBeenCalledWith(
+      { ...options, replace: true },
+      'jakebolam',
+      ['doc'],
+      expect.any(Function),
+    );
+  });
+
+  it('keeps explicit CLI/API additions additive', async () => {
+    answer('jakebolam');
+
+    await addContributor(options, 'jakebolam', 'doc');
+
+    expect(add).toHaveBeenCalledWith(options, 'jakebolam', ['doc'], expect.any(Function));
+  });
 });

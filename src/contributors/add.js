@@ -6,7 +6,7 @@ function formatContributions(options, existing = [], types) {
   const same = types.filter((type) =>
     existing.some((existingType) => uniqueTypes(existingType) === uniqueTypes(type)),
   );
-  const remove = types.length < existing.length && same.length;
+  const remove = options.replace && types.length < existing.length && same.length;
 
   if (options.url) {
     return existing.concat(

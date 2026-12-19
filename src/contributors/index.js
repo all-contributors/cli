@@ -16,8 +16,11 @@ export async function addContributor(options, username, contributions) {
     return undefined;
   }
 
+  // Interactive prompts let users uncheck existing contributions, so treat that
+  // selection as a replacement. Explicit CLI/API additions stay additive.
+  const addOptions = contributions === undefined ? { ...options, replace: true } : options;
   const contributors = await add(
-    options,
+    addOptions,
     answers.username,
     answers.contributions,
     repo.getUserInfo,

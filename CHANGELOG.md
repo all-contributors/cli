@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.2.2](https://github.com/all-contributors/cli/compare/v7.2.1...v7.2.2) (2026-12-21)
+
+
+### 🩹 Bug Fixes
+
+* make the check command fetch the repository contributors again ([#808](https://github.com/all-contributors/cli/issues/808)) ([4bf37b6](https://github.com/all-contributors/cli/commit/4bf37b6f97774bfbc0da4dca012c1dea91d09a89))
+
 ## [7.2.1](https://github.com/all-contributors/cli/compare/v7.2.0...v7.2.1) (2026-12-13)
 
 

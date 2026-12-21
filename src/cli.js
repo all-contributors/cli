@@ -99,7 +99,18 @@ async function checkContributors(argv) {
   const s = spinner();
   s.start('Checking contributors');
 
-  const repoContributors = await repo;
+  let repoContributors;
+  try {
+    repoContributors = await repo.getContributors(
+      argv.projectOwner,
+      argv.projectName,
+      argv.repoType,
+      argv.repoHost,
+    );
+  } catch (error) {
+    s.error('Uh oh! Something went wrong.');
+    throw error;
+  }
 
   s.stop('Validation complete');
 

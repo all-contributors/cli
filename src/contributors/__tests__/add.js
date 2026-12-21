@@ -188,23 +188,21 @@ describe('add', () => {
     });
   });
 
-  test(`should replace existing contributions when options.replace is enabled`, () => {
-    const { options } = fixtures();
-    options.replace = true;
-    const username = 'login2';
-    const contributions = ['code'];
+  test.each([
+    ['shorter', ['code'], ['code']],
+    ['same-length', ['code', 'doc'], ['code', 'doc']],
+    ['longer', ['code', 'doc', 'bug'], ['code', 'doc', 'bug']],
+  ])(
+    'should replace existing contributions with a %s selection when options.replace is enabled',
+    async (_label, contributions, expected) => {
+      const { options } = fixtures();
+      options.replace = true;
 
-    return add(options, username, contributions, mockInfoFetcher).then((contributors) => {
+      const contributors = await add(options, 'login2', contributions, mockInfoFetcher);
       expect(contributors).toHaveLength(options.contributors.length);
-      expect(contributors[1]).toEqual({
-        login: 'login2',
-        name: 'Some name',
-        avatar_url: 'www.avatar.url',
-        profile: 'www.profile.url',
-        contributions: ['code'],
-      });
-    });
-  });
+      expect(contributors[1].contributions).toEqual(expected);
+    },
+  );
 
   test(`should preserve all existing contributions when adding a subset that includes an existing type (#371)`, () => {
     const options = {

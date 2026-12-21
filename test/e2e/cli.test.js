@@ -1,4 +1,5 @@
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
 import path from 'node:path';
 
 import { describe, expect } from 'vitest';
@@ -18,6 +19,26 @@ const it = baseIt.extend({
   projectWithMalformedConfig: async ({ project }, use) => {
     await writeFile(path.join(project, '.all-contributorsrc'), '{');
     await use(project);
+  },
+  projectWithRepoHost: async ({ project }, use) => {
+    const server = createServer((request, response) => {
+      response.setHeader('Content-Type', 'application/json');
+      if (request.url !== '/api/v3/repos/test-owner/test-project/contributors?per_page=100') {
+        response.statusCode = 404;
+        response.end(JSON.stringify({ message: 'Not Found' }));
+        return;
+      }
+      response.end(JSON.stringify([{ login: 'octocat' }, { login: 'hubot' }]));
+    });
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+    const configPath = path.join(project, '.all-contributorsrc');
+    const config = JSON.parse(await readFile(configPath, 'utf8'));
+    const repoHost = `http://127.0.0.1:${server.address().port}`;
+    await writeFile(configPath, JSON.stringify({ ...config, repoHost }));
+
+    await use(project);
+    await new Promise((resolve) => server.close(resolve));
   },
 });
 
@@ -143,6 +164,27 @@ describe('cli e2e', () => {
     expect(result.stdout).toContain('.all-contributorsrc');
     expect(result.stdout).toContain('all-contributors init');
     expect(result.stderr).not.toContain('at readConfigFile');
+  });
+
+  it('check lists the repository contributors missing from the config', async ({
+    projectWithRepoHost,
+  }) => {
+    const result = await runCli(['check'], { cwd: projectWithRepoHost });
+
+    expect(result.code).toBe(0);
+    expect(result.stdout).toContain('Missing contributors in .all-contributorsrc');
+    expect(result.stdout).toContain('hubot');
+    expect(result.stdout).not.toContain('Unknown contributors');
+  });
+
+  it('check exits 1 when the repository has no contributors', async ({ projectWithRepoHost }) => {
+    const result = await runCli(['check', '--projectName', 'missing-project'], {
+      cwd: projectWithRepoHost,
+    });
+
+    expect(result.code).toBe(1);
+    expect(result.stdout).toContain('Uh oh! Something went wrong');
+    expect(result.stdout).toContain('No contributors found on the GitHub repository');
   });
 
   it('bare command waits on the prompt', async ({ project }) => {

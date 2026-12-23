@@ -78,7 +78,7 @@
     "git-cz": "4.9.0",
     "globals": "17.15.0",
     "knip": "6.57.0",
-    "lint-staged": "17.7.0",
+    "lint-staged": "17.7.1",
     "nock": "15.0.7",
     "oxfmt": "0.83.0",
     "prettier": "3.10.3",

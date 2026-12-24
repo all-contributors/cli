@@ -694,7 +694,8 @@
         "doc",
         "maintenance",
         "security",
-        "code"
+        "code",
+        "bug"
       ]
     },
     {

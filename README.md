@@ -1,8 +1,10 @@
 # Welcome to the :sparkles: All Contributors :sparkles: Command Line Interface (CLI)
 
+<!-- prettier-ignore-start -->
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/github/all-contributors/all-contributors/cli?color=ee8449&style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
+<!-- prettier-ignore-end -->
 
 [![License: MIT](https://img.shields.io/badge/%F0%9F%93%9D_license-MIT-21bb42.svg)](LICENSE.md)
 [![Code Coverage](https://codecov.io/gh/all-contributors/cli/branch/main/graph/badge.svg?token=jHIrCqevli)](https://codecov.io/gh/all-contributors/cli)

@@ -3,11 +3,6 @@ function uniqueTypes(contribution) {
 }
 
 function formatContributions(options, existing = [], types) {
-  const same = types.filter((type) =>
-    existing.some((existingType) => uniqueTypes(existingType) === uniqueTypes(type)),
-  );
-  const remove = types.length < existing.length && same.length;
-
   if (options.url) {
     return existing.concat(
       types.map((type) => {
@@ -16,8 +11,9 @@ function formatContributions(options, existing = [], types) {
     );
   }
 
-  if (remove) {
-    return same;
+  // Prompt selection: the checked list is the new list.
+  if (options.replace) {
+    return types.map((type) => existing.find((old) => uniqueTypes(old) === type) || type);
   }
 
   const combined = existing.concat(types);

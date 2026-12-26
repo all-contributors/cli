@@ -26,7 +26,7 @@ jobs:
           permission-pull-requests: write
       - name: Release Please
         id: release
-        uses: googleapis/release-please-action@v5.0.3
+        uses: googleapis/release-please-action@v5.0.4
         with:
           config-file: .github/release-please/release-please-config.json
           manifest-file: .github/release-please/release-please-manifest.json

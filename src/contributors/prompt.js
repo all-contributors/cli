@@ -4,11 +4,14 @@ import * as repo from '../repo/index.js';
 import * as util from '../util/index.js';
 
 function contributionOptions(options, excluded = []) {
+  const excludedValues = excluded.map((entry) =>
+    entry !== null && typeof entry === 'object' && 'type' in entry ? entry.type : entry,
+  );
   const types = util.contributionTypes(options);
   const pairs = Object.entries(types);
   const sorted = pairs.sort((a, b) => a[1].description.localeCompare(b[1].description));
   return sorted
-    .filter((pair) => !excluded.includes(pair[0]))
+    .filter((pair) => !excludedValues.includes(pair[0]))
     .map((pair) => ({
       label: `${pair[1].symbol}  ${pair[1].description}`,
       value: pair[0],
@@ -57,10 +60,11 @@ async function promptForAnswers(options, username, contributions, defaults) {
       )
       .reduce((allEntries, entry) => allEntries.concat(entry.contributions), []);
 
+    const typeOptions = contributionOptions(options, previousContributions);
     promptedContributions = await multiselect({
       message: 'What are the contribution types?',
-      options: contributionOptions(options, previousContributions),
-      required: true,
+      options: typeOptions,
+      required: typeOptions.length > 0,
     });
     if (isCancel(promptedContributions)) {
       return undefined;

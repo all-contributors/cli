@@ -109,4 +109,26 @@ describe('prompt', () => {
     const contributorsPrompt = prompts.multiselect.mock.calls[0][0];
     expect(contributorsPrompt.message).toBe('What are the contribution types?');
   });
+
+  it('should not show contribution types the user already has', async () => {
+    const options = fixtures();
+    options.contributors = [
+      {
+        login: 'jfmengels',
+        name: 'Jeroen Engels',
+        avatar_url: 'https://avatars.githubusercontent.com/u/3869412?v=3',
+        profile: 'https://github.com/jfmengels',
+        contributions: ['code', 'bug'],
+      },
+    ];
+
+    await prompt(options, 'jfmengels');
+
+    const contributorsPrompt = prompts.multiselect.mock.calls[0][0];
+    const optionValues = contributorsPrompt.options.map((opt) => opt.value);
+    expect(optionValues).not.toContain('code');
+    expect(optionValues).not.toContain('bug');
+    expect(optionValues).toContain('doc');
+    expect(contributorsPrompt.initialValues ?? []).toEqual([]);
+  });
 });

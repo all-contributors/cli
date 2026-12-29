@@ -3,14 +3,16 @@ import { isCancel, multiselect, text } from '@clack/prompts';
 import * as repo from '../repo/index.js';
 import * as util from '../util/index.js';
 
-function contributionOptions(options) {
+function contributionOptions(options, excluded = []) {
   const types = util.contributionTypes(options);
   const pairs = Object.entries(types);
   const sorted = pairs.sort((a, b) => a[1].description.localeCompare(b[1].description));
-  return sorted.map((pair) => ({
-    label: `${pair[1].symbol}  ${pair[1].description}`,
-    value: pair[0],
-  }));
+  return sorted
+    .filter((pair) => !excluded.includes(pair[0]))
+    .map((pair) => ({
+      label: `${pair[1].symbol}  ${pair[1].description}`,
+      value: pair[0],
+    }));
 }
 
 function getValidUserContributions(options, contributions) {
@@ -57,8 +59,7 @@ async function promptForAnswers(options, username, contributions, defaults) {
 
     promptedContributions = await multiselect({
       message: 'What are the contribution types?',
-      initialValues: previousContributions,
-      options: contributionOptions(options),
+      options: contributionOptions(options, previousContributions),
       required: true,
     });
     if (isCancel(promptedContributions)) {

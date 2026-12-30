@@ -136,7 +136,7 @@ jobs:
       - uses: $/.github/actions/setup
       - run: pnpm build
       - run: pnpm test --coverage
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         if: success() && (matrix.os == 'ubuntu-latest')
         with:
           fail_ci_if_error: false

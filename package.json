@@ -68,7 +68,7 @@
     "@eslint/markdown": "9.1.0",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
-    "@vitest/eslint-plugin": "1.6.29",
+    "@vitest/eslint-plugin": "1.6.30",
     "eslint": "10.17.0",
     "eslint-plugin-import-x": "4.20.5",
     "eslint-plugin-jsonc": "3.4.2",

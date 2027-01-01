@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.2.3](https://github.com/all-contributors/cli/compare/v7.2.2...v7.2.3) (2027-01-01)
+
+
+### 🩹 Bug Fixes
+
+* keep contribution types for a user when adding new and existing ones ([#807](https://github.com/all-contributors/cli/issues/807)) ([a7e6d44](https://github.com/all-contributors/cli/commit/a7e6d440b90e8fee70017ff7883c0e7c7136b806))
+
 ## [7.2.2](https://github.com/all-contributors/cli/compare/v7.2.1...v7.2.2) (2026-12-21)
 
 
